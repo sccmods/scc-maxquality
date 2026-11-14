@@ -32,11 +32,10 @@
 //   the near-distance particle check behaves as at detail 0 on every setting. Live, code patch.
 //
 // [Limits] - keys of the INIs packed in UMDS\Conviction.umd (effect pools, corpse limits, ...),
-//   changed in memory as the game reads them at start-up. Same mechanism as ConvictionINI (see
-//   notes\ini-overrides.md): a chained hook on FConfigFile::Read (0x43E7B0); after the original
+//   changed in memory as the game reads them at start-up (notes\ini-overrides.md): a chained hook on FConfigFile::Read (0x43E7B0); after the original
 //   returns, the values are set through GConfig's SetString (vtable +0x3C) and the file's Dirty
 //   flag is restored so nothing is written back. Installed last, this hook runs outermost, so its
-//   values win over a ConvictionINI_<Name>.ini that sets the same key.
+//   values win over other hooks that set the same key.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -485,7 +484,7 @@ void __fastcall Hook_Read(void* file, void* edx, const char* name, void* fm) {
     InterlockedDecrement(&g_depth);
 }
 
-// Entry hook that chains onto an existing jmp (ConvictionINI, other mods) or relocates the prologue.
+// Entry hook that chains onto an existing jmp (another mod's) or relocates the prologue.
 bool InstallReadHook() {
     BYTE* at = reinterpret_cast<BYTE*>(FN_ConfigFileRead);
     if (at[0] == 0xE9) {
