@@ -198,7 +198,7 @@ struct Pins {
     Pinned<int> cullDistance, mipDrop, mipDropMinSize;
     Pinned<float> shadowMinSize, shadowDist;
 };
-Pins g_pins;                    // for the current Options block (RenderWorker only)
+Pins g_pins;                    // for the Options block (RenderWorker only); kept across new blocks
 Pinned<float> g_pinScreenCull;  // RenderWorker only
 volatile LONG g_reloads = 0;    // bumped by ConvictionReload
 
@@ -211,7 +211,9 @@ bool Enforce(unsigned char* opts, bool first, bool reloaded) {
                 opts, opts[kOffLodEnabled], *reinterpret_cast<float*>(opts + kOffLodSize1),
                 *reinterpret_cast<float*>(opts + kOffLodSize2), *reinterpret_cast<int*>(opts + kOffMipDrop),
                 *reinterpret_cast<int*>(opts + kOffMipDropMinSize), *reinterpret_cast<int*>(opts + kOffCullDistance));
-            g_pins = Pins{};  // a new block holds the game's own values
+            // g_pins is kept: a value equal to what we last wrote means the new block is a copy of the
+            // old one, so its saved game value still holds (resetting would scale it a second time).
+            // Any other value is the game's own and becomes the new saved one (Pin / PinScaled).
         }
         Pins& s = g_pins;
         bool changed = false, restored = false;
