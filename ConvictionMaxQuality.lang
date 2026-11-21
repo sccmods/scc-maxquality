@@ -1,0 +1,574 @@
+# ConvictionMaxQuality: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=MAX QUALITY
+fr=QUALITÉ MAX
+it=QUALITÀ MASSIMA
+de=MAX. QUALITÄT
+es=CALIDAD MÁXIMA
+nb=MAKS KVALITET
+nl=MAX. KWALITEIT
+sv=MAXKVALITET
+da=MAKS. KVALITET
+ru=МАКС. КАЧЕСТВО
+uk=МАКС. ЯКІСТЬ
+zh=最高画质
+
+en=Highest detail, no pop-in, more effects.
+fr=Détails au maximum, sans apparition soudaine, plus d'effets.
+it=Massimo dettaglio, niente pop-in, più effetti.
+de=Höchste Details, kein Pop-in, mehr Effekte.
+es=Máximo detalle, sin apariciones repentinas y más efectos.
+nb=Høyeste detaljnivå, ingen pop-in, flere effekter.
+nl=Hoogste detail, geen pop-in, meer effecten.
+sv=Högsta detaljnivå, inget som poppar upp, fler effekter.
+da=Højeste detaljegrad, ingen pop-in, flere effekter.
+ru=Максимальная детализация, без внезапного появления объектов, больше эффектов.
+uk=Найвища деталізація, без раптової появи об’єктів, більше ефектів.
+zh=最高细节，无突现，更多特效。
+
+en=BALANCED
+fr=ÉQUILIBRÉ
+it=BILANCIATO
+de=AUSGEWOGEN
+es=EQUILIBRADO
+nb=BALANSERT
+nl=GEBALANCEERD
+sv=BALANSERAD
+da=BALANCERET
+ru=СБАЛАНСИРОВАННЫЙ
+uk=ЗБАЛАНСОВАНО
+zh=均衡
+
+en=Less pop-in at a lower cost.
+fr=Moins d'apparitions soudaines pour un coût réduit.
+it=Meno pop-in con un costo minore.
+de=Weniger Pop-in bei geringerer Last.
+es=Menos apariciones repentinas con menor coste.
+nb=Mindre pop-in til en lavere kostnad.
+nl=Minder pop-in tegen lagere kosten.
+sv=Mindre som poppar upp, till lägre kostnad.
+da=Mindre pop-in for en lavere pris.
+ru=Меньше внезапного появления объектов при меньших затратах.
+uk=Менше раптової появи об’єктів, менше навантаження.
+zh=以较低开销减少突现。
+
+en=MAX DETAIL
+fr=DÉTAILS MAX
+it=DETTAGLIO MASSIMO
+de=MAX. DETAILS
+es=DETALLE MÁXIMO
+nb=MAKS DETALJER
+nl=MAX. DETAIL
+sv=MAX DETALJER
+da=MAKS. DETALJER
+ru=МАКС. ДЕТАЛИЗАЦИЯ
+uk=МАКС. ДЕТАЛІЗАЦІЯ
+zh=最高细节
+
+en=Full detail, nothing pops in.
+fr=Détails complets, rien n'apparaît soudainement.
+it=Dettaglio pieno, nessun pop-in.
+de=Volle Details, nichts ploppt auf.
+es=Detalle completo, nada aparece de golpe.
+nb=Fulle detaljer, ingenting popper inn.
+nl=Volledig detail, niets plopt op.
+sv=Full detaljnivå, inget poppar upp.
+da=Fulde detaljer, intet popper frem.
+ru=Полная детализация, ничего не появляется внезапно.
+uk=Повна деталізація, нічого не з’являється раптово.
+zh=完整细节，无任何突现。
+
+en=ULTRA
+fr=ULTRA
+it=ULTRA
+de=ULTRA
+es=ULTRA
+nb=ULTRA
+nl=ULTRA
+sv=ULTRA
+da=ULTRA
+ru=УЛЬТРА
+uk=УЛЬТРА
+zh=极致
+
+en=Also far shadows and debris. Heavier.
+fr=Aussi les ombres et débris lointains. Plus gourmand.
+it=Anche ombre e detriti lontani. Più pesante.
+de=Dazu ferne Schatten und Trümmer. Anspruchsvoller.
+es=También sombras lejanas y escombros. Más exigente.
+nb=Også fjerne skygger og rusk. Tyngre.
+nl=Ook verre schaduwen en puin. Zwaarder.
+sv=Även avlägsna skuggor och skräp. Tyngre.
+da=Også fjerne skygger og vragstumper. Tungere.
+ru=Плюс дальние тени и обломки. Тяжелее для ПК.
+uk=Також далекі тіні й уламки. Важче для ПК.
+zh=另含远处阴影和碎片。开销更大。
+
+en=ALWAYS FULL DETAIL
+fr=TOUJOURS DÉTAILS COMPLETS
+it=SEMPRE DETTAGLIO PIENO
+de=IMMER VOLLE DETAILS
+es=SIEMPRE DETALLE COMPLETO
+nb=ALLTID FULLE DETALJER
+nl=ALTIJD VOLLEDIG DETAIL
+sv=ALLTID FULL DETALJNIVÅ
+da=ALTID FULDE DETALJER
+ru=ВСЕГДА ПОЛНАЯ ДЕТАЛИЗАЦИЯ
+uk=ЗАВЖДИ ПОВНА ДЕТАЛІЗАЦІЯ
+zh=始终完整细节
+
+en=Everything is drawn in full detail, even far away.
+fr=Tout est affiché en détail complet, même au loin.
+it=Tutto è disegnato al massimo dettaglio, anche da lontano.
+de=Alles wird mit vollen Details gezeichnet, auch in der Ferne.
+es=Todo se dibuja con detalle completo, incluso a lo lejos.
+nb=Alt tegnes med fulle detaljer, selv langt unna.
+nl=Alles wordt in volledig detail getekend, ook ver weg.
+sv=Allt ritas med full detaljnivå, även långt bort.
+da=Alt tegnes med fulde detaljer, selv langt væk.
+ru=Все рисуется с полной детализацией, даже вдали.
+uk=Усе малюється з повною деталізацією, навіть удалині.
+zh=所有物体都以完整细节绘制，即使在远处。
+
+en=PROP DRAW DISTANCE
+fr=DISTANCE DES PETITS OBJETS
+it=DISTANZA OGGETTI
+de=SICHTWEITE OBJEKTE
+es=DISTANCIA DE OBJETOS
+nb=TEGNEAVSTAND GJENSTANDER
+nl=TEKENAFSTAND OBJECTEN
+sv=RITAVSTÅND FÖR FÖREMÅL
+da=TEGNEAFSTAND FOR GENSTANDE
+ru=ПРОРИСОВКА ПРЕДМЕТОВ
+uk=ПРОМАЛЬОВКА ПРЕДМЕТІВ
+zh=物件绘制距离
+
+en=UNLIMITED
+fr=ILLIMITÉE
+it=ILLIMITATA
+de=UNBEGRENZT
+es=ILIMITADA
+nb=UBEGRENSET
+nl=ONBEPERKT
+sv=OBEGRÄNSAT
+da=UBEGRÆNSET
+ru=БЕЗ ОГРАНИЧЕНИЙ
+uk=БЕЗ ОБМЕЖЕНЬ
+zh=无限
+
+en=How far away small props are still drawn.
+fr=Distance jusqu'à laquelle les petits objets restent affichés.
+it=Fino a che distanza vengono disegnati i piccoli oggetti.
+de=Wie weit entfernt kleine Objekte noch gezeichnet werden.
+es=Hasta qué distancia se siguen dibujando los objetos pequeños.
+nb=Hvor langt unna små gjenstander fortsatt tegnes.
+nl=Tot hoe ver kleine objecten nog worden getekend.
+sv=Hur långt bort små föremål fortfarande ritas.
+da=Hvor langt væk små genstande stadig tegnes.
+ru=На каком расстоянии еще рисуются мелкие предметы.
+uk=На якій відстані ще малюються дрібні предмети.
+zh=小物件在多远处仍会绘制。
+
+en=SMALL OBJECT CULLING
+fr=MASQUAGE DES MINI-OBJETS
+it=NASCONDI OGGETTI PICCOLI
+de=KLEINOBJEKTE AUSBLENDEN
+es=OCULTAR OBJETOS PEQUEÑOS
+nb=SKJUL SMÅ OBJEKTER
+nl=KLEINE OBJECTEN VERBERGEN
+sv=GALLRING AV SMÅ OBJEKT
+da=SKJUL SMÅ OBJEKTER
+ru=СКРЫТИЕ МЕЛКИХ ОБЪЕКТОВ
+uk=ПРИХОВУВАННЯ ДРІБНИХ ОБ’ЄКТІВ
+zh=小物体剔除
+
+en=NEVER
+fr=JAMAIS
+it=MAI
+de=NIE
+es=NUNCA
+nb=ALDRI
+nl=NOOIT
+sv=ALDRIG
+da=ALDRIG
+ru=НИКОГДА
+uk=НІКОЛИ
+zh=从不
+
+en=Hides tiny objects. NEVER stops things popping in.
+fr=Masque les objets minuscules. JAMAIS évite les apparitions soudaines.
+it=Nasconde gli oggetti minuscoli. MAI evita il pop-in.
+de=Blendet winzige Objekte aus. NIE verhindert Aufploppen.
+es=Oculta objetos diminutos. NUNCA evita que aparezcan de golpe.
+nb=Skjuler bittesmå objekter. ALDRI hindrer at ting popper inn.
+nl=Verbergt piepkleine objecten. NOOIT voorkomt dat dingen opploppen.
+sv=Döljer pyttesmå objekt. ALDRIG hindrar saker från att poppa upp.
+da=Skjuler bittesmå objekter. ALDRIG forhindrer, at ting popper frem.
+ru=Скрывает крошечные объекты. «НИКОГДА» убирает их внезапное появление.
+uk=Приховує крихітні об’єкти. НІКОЛИ прибирає раптову появу.
+zh=隐藏微小物体。设为“从不”可避免物体突现。
+
+en=LOD SWITCH 1
+fr=PALIER LOD 1
+it=CAMBIO LOD 1
+de=LOD-WECHSEL 1
+es=CAMBIO DE LOD 1
+nb=LOD-BYTTE 1
+nl=LOD-OVERGANG 1
+sv=LOD-BYTE 1
+da=LOD-SKIFT 1
+ru=СМЕНА LOD 1
+uk=ПЕРЕМИКАННЯ LOD 1
+zh=LOD 切换 1
+
+en=When objects drop detail. Only if ALWAYS FULL DETAIL is off.
+fr=Quand les objets perdent en détail. Seulement si TOUJOURS DÉTAILS COMPLETS est désactivé.
+it=Quando gli oggetti perdono dettaglio. Solo se SEMPRE DETTAGLIO PIENO è disattivato.
+de=Wann Objekte Details verlieren. Nur wenn IMMER VOLLE DETAILS aus ist.
+es=Cuándo pierden detalle los objetos. Solo si SIEMPRE DETALLE COMPLETO está desactivado.
+nb=Når objekter mister detaljer. Bare hvis ALLTID FULLE DETALJER er av.
+nl=Wanneer objecten detail verliezen. Alleen als ALTIJD VOLLEDIG DETAIL uit staat.
+sv=När objekt sänker detaljnivån. Bara om ALLTID FULL DETALJNIVÅ är av.
+da=Hvornår objekter mister detaljer. Kun hvis ALTID FULDE DETALJER er slået fra.
+ru=Когда объекты теряют детализацию. Только если «ВСЕГДА ПОЛНАЯ ДЕТАЛИЗАЦИЯ» выключено.
+uk=Коли об’єкти втрачають деталізацію. Лише якщо ЗАВЖДИ ПОВНА ДЕТАЛІЗАЦІЯ вимкнено.
+zh=物体降低细节的时机。仅在“始终完整细节”关闭时有效。
+
+en=LOD SWITCH 2
+fr=PALIER LOD 2
+it=CAMBIO LOD 2
+de=LOD-WECHSEL 2
+es=CAMBIO DE LOD 2
+nb=LOD-BYTTE 2
+nl=LOD-OVERGANG 2
+sv=LOD-BYTE 2
+da=LOD-SKIFT 2
+ru=СМЕНА LOD 2
+uk=ПЕРЕМИКАННЯ LOD 2
+zh=LOD 切换 2
+
+en=When objects drop detail again. Only if ALWAYS FULL DETAIL is off.
+fr=Quand les objets perdent encore en détail. Seulement si TOUJOURS DÉTAILS COMPLETS est désactivé.
+it=Quando gli oggetti perdono altro dettaglio. Solo se SEMPRE DETTAGLIO PIENO è disattivato.
+de=Wann Objekte erneut Details verlieren. Nur wenn IMMER VOLLE DETAILS aus ist.
+es=Cuándo vuelven a perder detalle los objetos. Solo si SIEMPRE DETALLE COMPLETO está desactivado.
+nb=Når objekter mister detaljer igjen. Bare hvis ALLTID FULLE DETALJER er av.
+nl=Wanneer objecten opnieuw detail verliezen. Alleen als ALTIJD VOLLEDIG DETAIL uit staat.
+sv=När objekt sänker detaljnivån igen. Bara om ALLTID FULL DETALJNIVÅ är av.
+da=Hvornår objekter mister detaljer igen. Kun hvis ALTID FULDE DETALJER er slået fra.
+ru=Когда объекты снова теряют детализацию. Только если «ВСЕГДА ПОЛНАЯ ДЕТАЛИЗАЦИЯ» выключено.
+uk=Коли об’єкти знову втрачають деталізацію. Лише якщо ЗАВЖДИ ПОВНА ДЕТАЛІЗАЦІЯ вимкнено.
+zh=物体再次降低细节的时机。仅在“始终完整细节”关闭时有效。
+
+en=DETAIL DISTANCE
+fr=DISTANCE DES DÉTAILS
+it=DISTANZA DETTAGLIO
+de=DETAILDISTANZ
+es=DISTANCIA DE DETALLE
+nb=DETALJAVSTAND
+nl=DETAILAFSTAND
+sv=DETALJAVSTÅND
+da=DETALJEAFSTAND
+ru=ДАЛЬНОСТЬ ДЕТАЛИЗАЦИИ
+uk=ДАЛЬНІСТЬ ДЕТАЛІЗАЦІЇ
+zh=细节距离
+
+en=Detail held farther away. 1 = normal. Only if ALWAYS FULL DETAIL is off.
+fr=Détail conservé plus loin. 1 = normal. Seulement si TOUJOURS DÉTAILS COMPLETS est désactivé.
+it=Dettaglio mantenuto più lontano. 1 = normale. Solo se SEMPRE DETTAGLIO PIENO è disattivato.
+de=Details bleiben weiter entfernt erhalten. 1 = normal. Nur wenn IMMER VOLLE DETAILS aus ist.
+es=Mantiene el detalle a más distancia. 1 = normal. Solo si SIEMPRE DETALLE COMPLETO está desactivado.
+nb=Detaljer holdes lenger unna. 1 = normalt. Bare hvis ALLTID FULLE DETALJER er av.
+nl=Detail blijft verder weg behouden. 1 = normaal. Alleen als ALTIJD VOLLEDIG DETAIL uit staat.
+sv=Detaljer hålls längre bort. 1 = normalt. Bara om ALLTID FULL DETALJNIVÅ är av.
+da=Detaljer bevares længere væk. 1 = normal. Kun hvis ALTID FULDE DETALJER er slået fra.
+ru=Детализация сохраняется дальше. 1 = обычно. Только если «ВСЕГДА ПОЛНАЯ ДЕТАЛИЗАЦИЯ» выключено.
+uk=Деталізація тримається далі. 1 = типово. Лише якщо ЗАВЖДИ ПОВНА ДЕТАЛІЗАЦІЯ вимкнено.
+zh=在更远处保持细节。1 = 正常。仅在“始终完整细节”关闭时有效。
+
+en=SHADOW DISTANCE
+fr=DISTANCE DES OMBRES
+it=DISTANZA OMBRE
+de=SCHATTENDISTANZ
+es=DISTANCIA DE SOMBRAS
+nb=SKYGGEAVSTAND
+nl=SCHADUWAFSTAND
+sv=SKUGGAVSTÅND
+da=SKYGGEAFSTAND
+ru=ДАЛЬНОСТЬ ТЕНЕЙ
+uk=ДАЛЬНІСТЬ ТІНЕЙ
+zh=阴影距离
+
+en=Shadows drawn farther away. 1 = normal.
+fr=Ombres affichées plus loin. 1 = normal.
+it=Ombre disegnate più lontano. 1 = normale.
+de=Schatten werden weiter entfernt gezeichnet. 1 = normal.
+es=Sombras dibujadas a más distancia. 1 = normal.
+nb=Skygger tegnes lenger unna. 1 = normalt.
+nl=Schaduwen verder weg getekend. 1 = normaal.
+sv=Skuggor ritas längre bort. 1 = normalt.
+da=Skygger tegnes længere væk. 1 = normal.
+ru=Тени рисуются дальше. 1 = обычно.
+uk=Тіні малюються далі. 1 = типово.
+zh=在更远处绘制阴影。1 = 正常。
+
+en=NEAR EFFECTS AT ANY DETAIL
+fr=EFFETS PROCHES À TOUT NIVEAU
+it=EFFETTI VICINI A OGNI DETTAGLIO
+de=NAHEFFEKTE BEI JEDEM DETAIL
+es=EFECTOS CERCANOS SIEMPRE
+nb=NÆREFFEKTER PÅ ALLE NIVÅER
+nl=NABIJE EFFECTEN BIJ ELK DETAIL
+sv=NÄRA EFFEKTER PÅ ALLA NIVÅER
+da=NÆRE EFFEKTER PÅ ALLE NIVEAUER
+ru=БЛИЖНИЕ ЭФФЕКТЫ ВСЕГДА
+uk=БЛИЗЬКІ ЕФЕКТИ ЗАВЖДИ
+zh=任意细节显示近处特效
+
+en=Shell casings and impact debris at every Environment Detail setting.
+fr=Douilles et débris d'impact quel que soit le réglage Détails de l'environnement.
+it=Bossoli e detriti d'impatto con ogni impostazione di Dettaglio ambiente.
+de=Patronenhülsen und Einschlagtrümmer bei jeder Einstellung der Umgebungsdetails.
+es=Casquillos y restos de impactos con cualquier ajuste de Detalle del entorno.
+nb=Patronhylser og nedslagsrusk på alle innstillinger for Omgivelsesdetaljer.
+nl=Hulzen en inslagpuin bij elke instelling van Omgevingsdetail.
+sv=Hylsor och nedslagsskräp på alla nivåer av Omgivningsdetaljer.
+da=Patronhylstre og nedslagsstumper ved enhver indstilling af Miljødetaljer.
+ru=Гильзы и осколки от попаданий при любой настройке детализации окружения.
+uk=Гільзи й уламки від влучань за будь-якої деталізації оточення.
+zh=任何“环境细节”设置下都显示弹壳和弹着碎片。
+
+en=FULL-RES TEXTURES
+fr=TEXTURES PLEINE RÉSOLUTION
+it=TEXTURE A PIENA RISOLUZIONE
+de=VOLLE TEXTURAUFLÖSUNG
+es=TEXTURAS A RESOLUCIÓN MÁXIMA
+nb=TEKSTURER I FULL OPPLØSNING
+nl=TEXTUREN OP VOLLE RESOLUTIE
+sv=TEXTURER I FULL UPPLÖSNING
+da=TEKSTURER I FULD OPLØSNING
+ru=ТЕКСТУРЫ ПОЛНОГО РАЗРЕШЕНИЯ
+uk=ТЕКСТУРИ ПОВНОЇ РОЗДІЛЬНОСТІ
+zh=全分辨率纹理
+
+en=Sharpest textures at any Texture Quality setting.
+fr=Textures les plus nettes quel que soit le réglage Qualité des textures.
+it=Texture più nitide con ogni impostazione di Qualità texture.
+de=Schärfste Texturen bei jeder Einstellung der Texturqualität.
+es=Las texturas más nítidas con cualquier ajuste de Calidad de texturas.
+nb=Skarpeste teksturer på alle innstillinger for Texture Quality.
+nl=Scherpste texturen bij elke instelling van Textuurkwaliteit.
+sv=Skarpaste texturerna på alla nivåer av Texture Quality.
+da=Skarpeste teksturer ved enhver indstilling af Texture Quality.
+ru=Самые четкие текстуры при любой настройке качества текстур.
+uk=Найчіткіші текстури за будь-якої якості текстур.
+zh=任何“纹理质量”设置下都使用最清晰的纹理。
+
+en=MAX BULLET HOLES & BLOOD
+fr=MAX TROUS DE BALLES & SANG
+it=MAX FORI E SANGUE
+de=MAX. EINSCHUSSLÖCHER & BLUT
+es=MÁX. AGUJEROS DE BALA Y SANGRE
+nb=MAKS KULEHULL OG BLOD
+nl=MAX. KOGELGATEN & BLOED
+sv=MAX KULHÅL & BLOD
+da=MAKS. KUGLEHULLER & BLOD
+ru=МАКС. СЛЕДОВ ПУЛЬ И КРОВИ
+uk=МАКС. СЛІДІВ КУЛЬ І КРОВІ
+zh=弹孔与血迹上限
+
+en=How many bullet holes and blood marks can stay.
+fr=Nombre de trous de balles et de taches de sang qui peuvent rester.
+it=Quanti fori di proiettile e macchie di sangue possono restare.
+de=Wie viele Einschusslöcher und Blutspuren bleiben können.
+es=Cuántos agujeros de bala y manchas de sangre pueden quedarse.
+nb=Hvor mange kulehull og blodflekker som kan bli liggende.
+nl=Hoeveel kogelgaten en bloedsporen kunnen blijven.
+sv=Hur många kulhål och blodfläckar som kan ligga kvar.
+da=Hvor mange kuglehuller og blodpletter der kan blive.
+ru=Сколько следов от пуль и пятен крови может оставаться.
+uk=Скільки слідів від куль і плям крові може лишатися.
+zh=可保留的弹孔和血迹数量。
+
+en=MAX PARTICLE EFFECTS
+fr=MAX EFFETS DE PARTICULES
+it=MAX EFFETTI PARTICELLARI
+de=MAX. PARTIKELEFFEKTE
+es=MÁX. EFECTOS DE PARTÍCULAS
+nb=MAKS PARTIKKELEFFEKTER
+nl=MAX. DEELTJESEFFECTEN
+sv=MAX PARTIKELEFFEKTER
+da=MAKS. PARTIKELEFFEKTER
+ru=МАКС. ЭФФЕКТОВ ЧАСТИЦ
+uk=МАКС. ЕФЕКТІВ ЧАСТИНОК
+zh=粒子特效上限
+
+en=How many smoke, spark and dust effects at once.
+fr=Nombre d'effets de fumée, d'étincelles et de poussière simultanés.
+it=Quanti effetti di fumo, scintille e polvere insieme.
+de=Wie viele Rauch-, Funken- und Staubeffekte gleichzeitig.
+es=Cuántos efectos de humo, chispas y polvo a la vez.
+nb=Hvor mange røyk-, gnist- og støveffekter samtidig.
+nl=Hoeveel rook-, vonk- en stofeffecten tegelijk.
+sv=Hur många rök-, gnist- och dammeffekter samtidigt.
+da=Hvor mange røg-, gnist- og støveffekter på én gang.
+ru=Сколько эффектов дыма, искр и пыли одновременно.
+uk=Скільки ефектів диму, іскор і пилу одночасно.
+zh=同时存在的烟雾、火花和尘土特效数量。
+
+en=MAX PARTICLE SPRITES
+fr=MAX SPRITES DE PARTICULES
+it=MAX SPRITE PARTICELLE
+de=MAX. PARTIKEL-SPRITES
+es=MÁX. SPRITES DE PARTÍCULAS
+nb=MAKS PARTIKKELSPRITES
+nl=MAX. DEELTJESSPRITES
+sv=MAX PARTIKELSPRITES
+da=MAKS. PARTIKELSPRITES
+ru=МАКС. СПРАЙТОВ ЧАСТИЦ
+uk=МАКС. СПРАЙТІВ ЧАСТИНОК
+zh=粒子精灵上限
+
+en=How many particle pieces at once.
+fr=Nombre de fragments de particules simultanés.
+it=Quante particelle insieme.
+de=Wie viele Partikelteile gleichzeitig.
+es=Cuántas partículas a la vez.
+nb=Hvor mange partikkelbiter samtidig.
+nl=Hoeveel deeltjes tegelijk.
+sv=Hur många partikelbitar samtidigt.
+da=Hvor mange partikelstykker på én gang.
+ru=Сколько частиц одновременно.
+uk=Скільки частинок одночасно.
+zh=同时存在的粒子数量。
+
+en=MAX WALL HIT EFFECTS
+fr=MAX IMPACTS SUR LES MURS
+it=MAX IMPATTI SULLE PARETI
+de=MAX. WANDTREFFER-EFFEKTE
+es=MÁX. IMPACTOS EN PAREDES
+nb=MAKS VEGGTREFF
+nl=MAX. MUURINSLAGEN
+sv=MAX VÄGGTRÄFFEFFEKTER
+da=MAKS. VÆGNEDSLAG
+ru=МАКС. ПОПАДАНИЙ В СТЕНЫ
+uk=МАКС. ВЛУЧАНЬ У СТІНИ
+zh=墙面弹着特效上限
+
+en=How many bullet impacts show at once.
+fr=Nombre d'impacts de balles affichés simultanément.
+it=Quanti impatti di proiettile visibili insieme.
+de=Wie viele Einschläge gleichzeitig zu sehen sind.
+es=Cuántos impactos de bala se muestran a la vez.
+nb=Hvor mange kulenedslag som vises samtidig.
+nl=Hoeveel kogelinslagen tegelijk zichtbaar zijn.
+sv=Hur många kulnedslag som syns samtidigt.
+da=Hvor mange kuglenedslag der vises på én gang.
+ru=Сколько следов попаданий видно одновременно.
+uk=Скільки влучань куль видно одночасно.
+zh=同时显示的弹着点数量。
+
+en=MAX TRACERS
+fr=MAX TRAÇANTES
+it=MAX TRACCIANTI
+de=MAX. LEUCHTSPUREN
+es=MÁX. TRAZADORAS
+nb=MAKS SPORLYS
+nl=MAX. LICHTSPOREN
+sv=MAX SPÅRLJUS
+da=MAKS. LYSSPOR
+ru=МАКС. ТРАССЕРОВ
+uk=МАКС. ТРАСЕРІВ
+zh=曳光弹上限
+
+en=How many bullet trails show at once.
+fr=Nombre de traînées de balles affichées simultanément.
+it=Quante scie di proiettile visibili insieme.
+de=Wie viele Geschossspuren gleichzeitig zu sehen sind.
+es=Cuántas estelas de bala se muestran a la vez.
+nb=Hvor mange kulespor som vises samtidig.
+nl=Hoeveel kogelsporen tegelijk zichtbaar zijn.
+sv=Hur många kulspår som syns samtidigt.
+da=Hvor mange kuglespor der vises på én gang.
+ru=Сколько трассеров видно одновременно.
+uk=Скільки слідів куль видно одночасно.
+zh=同时显示的弹道轨迹数量。
+
+en=BODIES BEFORE FADING
+fr=CORPS AVANT DISPARITION
+it=CORPI PRIMA DI SVANIRE
+de=LEICHEN VOR AUSBLENDEN
+es=CUERPOS ANTES DE DESVANECER
+nb=LIK FØR UTTONING
+nl=LICHAMEN VOOR VERVAGEN
+sv=KROPPAR FÖRE UTTONING
+da=LIG FØR BORTTONING
+ru=ТЕЛ ДО ИСЧЕЗНОВЕНИЯ
+uk=ТІЛ ДО ЗНИКНЕННЯ
+zh=尸体淡出阈值
+
+en=Bodies start fading away past this many.
+fr=Au-delà de ce nombre, les corps commencent à disparaître.
+it=Oltre questo numero i corpi iniziano a svanire.
+de=Ab dieser Anzahl werden Leichen ausgeblendet.
+es=Los cuerpos empiezan a desvanecerse a partir de este número.
+nb=Lik begynner å tones ut når det er flere enn dette.
+nl=Boven dit aantal beginnen lichamen te vervagen.
+sv=Kroppar börjar tonas bort när de blir fler än så här.
+da=Lig begynder at tone ud, når der er flere end dette.
+ru=Сверх этого числа тела начинают исчезать.
+uk=Понад цю кількість тіла починають зникати.
+zh=尸体超过此数量后开始淡出。
+
+en=MAX BODIES
+fr=MAX CORPS
+it=MAX CORPI
+de=MAX. LEICHEN
+es=MÁX. CUERPOS
+nb=MAKS LIK
+nl=MAX. LICHAMEN
+sv=MAX KROPPAR
+da=MAKS. LIG
+ru=МАКС. ТЕЛ
+uk=МАКС. ТІЛ
+zh=尸体上限
+
+en=Most bodies that can lie around.
+fr=Nombre maximum de corps au sol.
+it=Numero massimo di corpi a terra.
+de=Höchstzahl an Leichen, die herumliegen können.
+es=Número máximo de cuerpos que puede haber en el suelo.
+nb=Høyeste antall lik som kan bli liggende.
+nl=Maximaal aantal lichamen dat kan blijven liggen.
+sv=Max antal kroppar som kan ligga kvar.
+da=Højeste antal lig, der kan ligge rundt omkring.
+ru=Наибольшее число тел, которые могут лежать на уровне.
+uk=Найбільша кількість тіл, що можуть лежати.
+zh=场上最多可存在的尸体数。
+
+en=CROWD ANIMATION DISTANCE
+fr=DISTANCE D'ANIMATION DE LA FOULE
+it=DISTANZA ANIMAZIONE FOLLA
+de=ANIMATIONSWEITE ZIVILISTEN
+es=DISTANCIA DE ANIMACIÓN DE CIVILES
+nb=ANIMASJONSAVSTAND SIVILE
+nl=ANIMATIEAFSTAND MENIGTE
+sv=ANIMATIONSAVSTÅND FÖR FOLKMASSA
+da=CIVILES ANIMATIONSAFSTAND
+ru=ДАЛЬНОСТЬ АНИМАЦИИ ТОЛПЫ
+uk=ДАЛЬНІСТЬ АНІМАЦІЇ НАТОВПУ
+zh=人群动画距离
+
+en=How far away civilians stay fully animated.
+fr=Distance jusqu'à laquelle les civils restent entièrement animés.
+it=Fino a che distanza i civili restano del tutto animati.
+de=Wie weit entfernt Zivilisten voll animiert bleiben.
+es=Hasta qué distancia los civiles siguen totalmente animados.
+nb=Hvor langt unna sivile forblir fullt animert.
+nl=Tot hoe ver burgers volledig geanimeerd blijven.
+sv=Hur långt bort civila förblir helt animerade.
+da=Hvor langt væk civile forbliver fuldt animerede.
+ru=На каком расстоянии мирные жители полностью анимированы.
+uk=На якій відстані цивільні лишаються повністю анімованими.
+zh=平民在多远范围内保持完整动画。
