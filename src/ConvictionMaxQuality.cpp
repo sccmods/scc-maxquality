@@ -5,7 +5,8 @@
 //
 // [Renderer] - fields of the engine's l3d::Options block, kept pinned at run time.
 //   l3d::Options is returned by Lead3DEngine.dll!?GetOptions@l3d@@YAPAUOptions@1@XZ
-//   (LeadD3DRender.dll timestamp 0x4C097A39):
+//   (LeadD3DRender.dll timestamp 0x4C097A39; the Ubisoft Connect 0x55DB6413 build has the same
+//   RVAs and offsets. Exe addresses are retail 1.04, with the Ubisoft Connect one in the code):
 //   +0x117 bool  LOD enabled        (console: l3d-toggle-lod)      default 1
 //   +0x118 float LOD screen size 1  (console: l3d-lod-size1=)      default 0.18
 //   +0x11C float LOD screen size 2  (console: l3d-lod-size2=)      default 0.045
@@ -253,7 +254,7 @@ bool Enforce(unsigned char* opts, bool first, bool reloaded) {
 }
 
 // NearEffects (exe): call GetEngine ; mov al,[eax+100h] ; mov [ebp-1],al ; call GetEngine
-constexpr DWORD kVaNearEffects = 0x0085E79D;
+const DWORD kVaNearEffects = scc::VA(0x0085E79D, 0x0085EA22);
 const BYTE kNearOrig[6] = {0x8A, 0x80, 0x00, 0x01, 0x00, 0x00};
 const BYTE kNearPatch[6] = {0x32, 0xC0, 0x90, 0x90, 0x90, 0x90};
 int g_nearState = -1;  // -1 = site unchecked, 0 = vanilla, 1 = patched, 2 = unsupported
@@ -261,6 +262,11 @@ int g_nearState = -1;  // -1 = site unchecked, 0 = vanilla, 1 = patched, 2 = uns
 void ApplyNearEffects(bool on) {
     if (g_nearState == 2 || g_nearState == (int)on) return;
     if (g_nearState < 0) {
+        if (!kVaNearEffects) {
+            g_nearState = 2;
+            Log("NearEffects not available on %s", scc::BuildName(scc::GameBuild()));
+            return;
+        }
         bool ok = GetModuleHandleA(nullptr) == reinterpret_cast<HMODULE>(0x400000) &&
                   CheckBytes(kVaNearEffects - 5, "E8 ?? ?? ?? ?? 8A 80 00 01 00 00 88 45 FF E8");
         if (!ok) {
@@ -289,6 +295,12 @@ DWORD WINAPI RenderWorker(LPVOID) {
     // wait until the loader is done with it.
     scc::WaitModuleReady(render);
 
+    int rb = scc::RenderBuild(render);
+    if (!rb) {
+        Log("LeadD3DRender.dll is an unknown build; the [Renderer] options are disabled. Nothing was changed.");
+        return 0;
+    }
+    Log("LeadD3DRender.dll: %s", scc::BuildName(rb));
     if (!VerifyRenderSignatures(render)) {
         Log("Unsupported renderer build; the [Renderer] options are disabled. Nothing was changed.");
         return 0;
@@ -339,11 +351,12 @@ DWORD WINAPI RenderWorker(LPVOID) {
 // =============================================================================================
 // [Limits]: INI keys, applied when the game reads the INI
 // =============================================================================================
-constexpr DWORD FN_ConfigFileRead = 0x0043E7B0;  // void __thiscall(FConfigFile*, const char* name, FFileManager*)
-constexpr DWORD FN_MapFind = 0x0043DD0E;         // FConfigFile* __thiscall(TMap<FString,FConfigFile>*, FString*)
-constexpr DWORD VA_GConfig = 0x013A0FE0;         // FConfigCache* (char)
-constexpr DWORD VA_GConfig2 = 0x013A0FE4;        // second cache created right after it
-constexpr DWORD VT_ConfigCacheIni = 0x00F40534;  // TConfigCacheIni<char>
+// (retail 1.04, Ubisoft Connect 2015)
+const DWORD FN_ConfigFileRead = scc::VA(0x0043E7B0, 0x0043F072);  // void __thiscall(FConfigFile*, const char* name, FFileManager*)
+const DWORD FN_MapFind = scc::VA(0x0043DD0E, 0x0043E85B);         // FConfigFile* __thiscall(TMap<FString,FConfigFile>*, FString*)
+const DWORD VA_GConfig = scc::VA(0x013A0FE0, 0x013A20A0);         // FConfigCache* (char)
+const DWORD VA_GConfig2 = scc::VA(0x013A0FE4, 0x013A20A4);        // second cache created right after it
+const DWORD VT_ConfigCacheIni = scc::VA(0x00F40534, 0x00F40574);  // TConfigCacheIni<char>
 constexpr DWORD CFG_Files = 0x4;                 // TMap<FString, FConfigFile>
 constexpr DWORD FILE_Dirty = 0x18;
 constexpr DWORD PAIR_Size = 0x34;                // section TMultiMap<FString,FString> pair
@@ -512,19 +525,33 @@ bool InstallReadHook() {
     return WriteCode(FN_ConfigFileRead, j, 5);
 }
 
+// Per build: the vtable slots and the sites that tie Find / Read / MapFind / GConfig together.
+struct GameCheck {
+    DWORD getSection, setString;  // TConfigCacheIni<char> slots
+    DWORD find, read, ret, store;
+    const char *findHex, *readHex, *storeHex;
+};
+const GameCheck kCheckRetail = {0x0043EFCC, 0x0043F0B1, 0x0043EBEC, 0x0043EC94, 0x0043EA3B, 0x0044552D,
+                                "8D 7E 04 50 8B CF E8 17 F1 FF FF", "E8 17 FB FF FF", "A3 E0 0F 3A 01"};
+const GameCheck kCheckUbi = {0x0043F86F, 0x0043F954, 0x0043F48F, 0x0043F537, 0x0043F2FD, 0x00445E0C,
+                             "8D 7E 04 50 8B CF E8 C1 F3 FF FF", "E8 36 FB FF FF", "A3 A0 20 3A 01"};
+
 bool CheckGame() {
     if (GetModuleHandleA(nullptr) != reinterpret_cast<HMODULE>(0x400000)) return false;
+    int build = scc::GameBuild();
+    if (!build) return false;
+    const GameCheck& k = build == scc::BUILD_RETAIL ? kCheckRetail : kCheckUbi;
     const DWORD* vt = reinterpret_cast<const DWORD*>(VT_ConfigCacheIni);
     __try {
-        if (vt[VF_GetSectionPrivate / 4] != 0x0043EFCC || vt[VF_SetString / 4] != 0x0043F0B1) return false;
+        if (vt[VF_GetSectionPrivate / 4] != k.getSection || vt[VF_SetString / 4] != k.setString) return false;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         return false;
     }
     return CheckBytes(FN_MapFind, "53 56 8B D9 8B 73") &&
-           CheckBytes(0x0043EBEC, "8D 7E 04 50 8B CF E8 17 F1 FF FF") &&  // Find: map at cache+4, MapFind
-           CheckBytes(0x0043EC94, "E8 17 FB FF FF") &&                     // Find calls Read
-           CheckBytes(0x0043EA3B, "C2 08 00") &&                           // Read: ret 8
-           CheckBytes(0x0044552D, "A3 E0 0F 3A 01");                       // GConfig store
+           CheckBytes(k.find, k.findHex) &&   // Find: map at cache+4, MapFind
+           CheckBytes(k.read, k.readHex) &&   // Find calls Read
+           CheckBytes(k.ret, "C2 08 00") &&   // Read: ret 8
+           CheckBytes(k.store, k.storeHex);   // GConfig store
 }
 
 // [Renderer] only: RenderWorker picks the values up on its next pass.
@@ -575,7 +602,7 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
     if (GetPrivateProfileIntA("MAIN", "Log", 1, g_ini) != 0) {
         g_log = OpenLog(g_dir, "ConvictionMaxQuality");
     }
-    Log("ConvictionMaxQuality loaded");
+    Log("ConvictionMaxQuality loaded (game build: %s)", scc::BuildName(scc::GameBuild()));
 
     // [Limits] must be hooked now: the game reads its INIs at start-up, before the renderer exists.
     if (g_limitsWanted) {
