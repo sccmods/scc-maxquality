@@ -1,7 +1,10 @@
 // ConvictionMaxQuality - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, 32-bit).
 // Formerly ConvictionMaxLOD. Spends memory and GPU time on detail the game normally saves.
 //
-// Two parts, both configured in ConvictionMaxQuality.ini:
+// Three parts, all configured in ConvictionMaxQuality.ini:
+//
+// [Video] - the game's own video options (ConvictionUserPC.ini) set to the highest, the native
+//   resolution and its highest refresh rate, at start-up before the game reads them (VideoOptions.h).
 //
 // [Renderer] - fields of the engine's l3d::Options block, kept pinned at run time.
 //   l3d::Options is returned by Lead3DEngine.dll!?GetOptions@l3d@@YAPAUOptions@1@XZ
@@ -45,7 +48,9 @@
 #include <string.h>
 #include <stdarg.h>
 #include <share.h>
+#include <shlobj.h>
 #include "scc.h"
+#include "VideoOptions.h"
 
 using scc::g_log;
 using scc::g_ini;
@@ -570,6 +575,33 @@ void LoadRenderConfig() {
     g_rc.intervalMs = interval < 16 ? 16 : interval;
 }
 
+// [Video]: in the game process, before the game reads the file. SCC_PROGRAMDATA (set by the
+// offline harness) points at a copy of ProgramData, so test runs leave the real file alone.
+void ApplyVideo() {
+    vidmax::Want want{GetPrivateProfileIntA("Video", "ForceMaxSettings", 1, g_ini) != 0,
+                      GetPrivateProfileIntA("Video", "NativeResolution", 1, g_ini) != 0,
+                      GetPrivateProfileIntA("Video", "MaxRefreshRate", 1, g_ini) != 0};
+    if (!want.maxSettings && !want.nativeRes && !want.maxRefresh) return;
+    if (GetModuleHandleA(nullptr) != reinterpret_cast<HMODULE>(0x400000) || !scc::IsGameProcess()) return;
+    char path[MAX_PATH];
+    DWORD env = GetEnvironmentVariableA("SCC_PROGRAMDATA", path, MAX_PATH);
+    if ((!env || env >= MAX_PATH) && FAILED(SHGetFolderPathA(nullptr, CSIDL_COMMON_APPDATA, nullptr, 0, path))) return;
+    strcat_s(path, "\\Ubisoft\\Conviction\\ConvictionUserPC.ini");
+    static char dev[CCHDEVICENAME];
+    int w = 0, h = 0;
+    if (vidmax::PrimaryDevice(dev, sizeof(dev))) vidmax::NativeSize(dev, w, h);
+    Log("[Video] ForceMaxSettings=%d NativeResolution=%d MaxRefreshRate=%d; display %s %dx%d",
+        want.maxSettings, want.nativeRes, want.maxRefresh, dev[0] ? dev : "?", w, h);
+    auto hz = [](int x, int y) {  // the mode list is slow to walk: once per size
+        static int lx = -1, ly = -1, lhz = 0;
+        if (x != lx || y != ly) lx = x, ly = y, lhz = vidmax::MaxHz(dev, x, y);
+        return lhz;
+    };
+    int n = vidmax::Apply(path, want, w, h, hz, Log);
+    if (n < 0) Log("[Video] %s not there yet (the game writes it on its first run); applied next start", path);
+    else Log("[Video] %d value(s) changed", n);
+}
+
 void LoadConfig() {
     snprintf(g_ini, sizeof(g_ini), "%s\\ConvictionMaxQuality.ini", g_dir);
     LoadRenderConfig();
@@ -603,6 +635,11 @@ BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID) {
         g_log = OpenLog(g_dir, "ConvictionMaxQuality");
     }
     Log("ConvictionMaxQuality loaded (game build: %s)", scc::BuildName(scc::GameBuild()));
+    __try {
+        ApplyVideo();
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        Log("[Video] faulted (code %08lX); nothing more changed", GetExceptionCode());
+    }
 
     // [Limits] must be hooked now: the game reads its INIs at start-up, before the renderer exists.
     if (g_limitsWanted) {
