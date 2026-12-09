@@ -569,8 +569,8 @@ void LoadRenderConfig() {
     g_rc.fullResTextures = GetPrivateProfileIntA("Renderer", "FullResTextures", 1, g_ini) != 0;
     auto range = [](float v) { return v < 1.0f ? 1.0f : (v > 4.0f ? 4.0f : v); };
     g_rc.lodDistance = range(ReadFloat("Renderer", "LODDistance", 1.0f));
-    g_rc.shadowDistance = range(ReadFloat("Renderer", "ShadowDistance", 1.0f));
-    g_rc.nearEffects = GetPrivateProfileIntA("Renderer", "NearEffects", 0, g_ini) != 0;
+    g_rc.shadowDistance = range(ReadFloat("Renderer", "ShadowDistance", 2.0f));
+    g_rc.nearEffects = GetPrivateProfileIntA("Renderer", "NearEffects", 1, g_ini) != 0;
     UINT interval = GetPrivateProfileIntA("Renderer", "EnforceIntervalMs", 250, g_ini);
     g_rc.intervalMs = interval < 16 ? 16 : interval;
 }
